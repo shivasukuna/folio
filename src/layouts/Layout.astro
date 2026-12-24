@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+	title: string;
+	description?: string;
+	lang?: string;
+}
+
+const {
+	title,
+	description = 'Portfolio built in Disket Mono with Swiss poster geometry, matte charcoal ground, and electric cobalt accents.',
+	lang = 'en',
+} = Astro.props;
+
+const hasHeader = Astro.slots.has('header');
+const hasFooter = Astro.slots.has('footer');
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+		/>
+		<meta name="color-scheme" content="dark" />
+		<meta name="theme-color" content="#313131" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<link
+			rel="preload"
+			href="/disket-mono-bold.ttf"
+			as="font"
+			type="font/ttf"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href="/disket-mono-regular.ttf"
+			as="font"
+			type="font/ttf"
+			crossorigin
+		/>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
+		<div class="l-shell">
+			{
+				hasHeader && (
+					<header class="l-header">
+						<div class="l-container">
+							<slot name="header" />
+						</div>
+					</header>
+				)
+			}
+			<main id="main-content" class="l-main" tabindex="-1">
+				<slot name="backdrop" />
+				<div class="l-container">
+					<slot />
+				</div>
+			</main>
+			{
+				hasFooter && (
+					<footer class="l-footer">
+						<div class="l-container">
+							<slot name="footer" />
+						</div>
+					</footer>
+				)
+			}
+		</div>
+	</body>
+</html>

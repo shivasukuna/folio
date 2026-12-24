@@ -1,0 +1,107 @@
+@layer tokens {
+	:root {
+		color-scheme: dark;
+
+		/* Typography */
+		--font-mono: 'Disket Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+		--text-2xs: clamp(0.6875rem, 0.66rem + 0.12vi, 0.78rem);
+		--text-xs: clamp(0.75rem, 0.71rem + 0.18vi, 0.875rem);
+		--text-sm: clamp(0.84rem, 0.79rem + 0.24vi, 0.98rem);
+		--text-base: clamp(0.94rem, 0.88rem + 0.3vi, 1.08rem);
+		--text-lg: clamp(1.1rem, 1rem + 0.5vi, 1.4rem);
+		--text-xl: clamp(1.35rem, 1.15rem + 1vi, 1.95rem);
+		--text-2xl: clamp(1.75rem, 1.35rem + 1.9vi, 2.85rem);
+		--text-display: clamp(1.85rem, 1.1rem + min(3.4vi, 4.4svh), 3.65rem);
+		--text-numeral: clamp(2.6rem, 1.8rem + min(3.8vi, 4.8svh), 4.4rem);
+
+		/* Exact Swiss Poster + Matte Charcoal Palette */
+		--color-ground: #313131;
+		--color-cover: #2a2a2a;
+		--color-cover-deep: #222222;
+		--color-badge: #232323;
+		--color-cobalt: #0f7efc;
+		--color-cobalt-hover: #2c8fff;
+		--color-paper: #eaeae6;
+		--color-ink-light: #f2f2ee;
+		--color-ink-muted: #b7b7b2;
+		--color-ink-dark: #232323;
+		--color-ink-dark-muted: #4b4b47;
+		--color-rule: #494949;
+		--color-rule-strong: #686868;
+		--color-watermark: rgb(255 255 255 / 0.032);
+
+		/* Spacing & Safe-Area Gutters */
+		--space-3xs: clamp(0.25rem, 0.2rem + 0.2vi, 0.375rem);
+		--space-2xs: clamp(0.45rem, 0.38rem + 0.3vi, 0.65rem);
+		--space-xs: clamp(0.7rem, 0.6rem + 0.45vi, 1rem);
+		--space-sm: clamp(0.95rem, 0.82rem + 0.65vi, 1.35rem);
+		--space-md: clamp(1.25rem, 1.05rem + 1vi, 1.9rem);
+		--space-lg: clamp(1.75rem, 1.35rem + 1.8vi, 2.85rem);
+		--space-xl: clamp(2.4rem, 1.7rem + 3vi, 4.4rem);
+		--space-poster: clamp(1.25rem, 0.95rem + 1.6vi, 2.35rem);
+
+		--safe-top: env(safe-area-inset-top, 0px);
+		--safe-right: env(safe-area-inset-right, 0px);
+		--safe-bottom: env(safe-area-inset-bottom, 0px);
+		--safe-left: env(safe-area-inset-left, 0px);
+
+		--gutter-base: clamp(0.85rem, 0.45rem + 2.4vi, 2.6rem);
+		--gutter-inline-start: max(var(--gutter-base), var(--safe-left));
+		--gutter-inline-end: max(var(--gutter-base), var(--safe-right));
+
+		--container-max: 74rem;
+		--svh-full: 100vh;
+		--dvh-full: 100vh;
+		--hairline: 1px;
+		--touch-min: 2.25rem;
+		--scroll-offset: clamp(3.75rem, 3.25rem + 2svh, 5rem);
+		--ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+		--duration-fast: 140ms;
+	}
+
+	@supports (height: 100svh) {
+		:root {
+			--svh-full: 100svh;
+			--dvh-full: 100dvh;
+		}
+	}
+
+	/* HiDPI / Retina screens (>= 2dppx): razor-sharp 0.5px architectural rules */
+	@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+		:root {
+			--hairline: 0.5px;
+		}
+
+		body {
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+		}
+	}
+
+	/* Coarse touch devices: minimum 44x44 CSS px hit targets */
+	@media (pointer: coarse) {
+		:root {
+			--touch-min: 44px;
+		}
+	}
+
+	/* Ultra-narrow screens (280px - 340px) */
+	@media (max-width: 21.25rem) {
+		:root {
+			--gutter-base: 0.75rem;
+			--text-display: clamp(1.35rem, 1rem + 2.5vi, 1.85rem);
+			--text-numeral: clamp(2rem, 1.4rem + 4.5vi, 2.65rem);
+		}
+	}
+
+	/* Compact-height landscape screens (rotated smartphones & split panes) */
+	@media (orientation: landscape) and (max-height: 34rem) {
+		:root {
+			--space-lg: clamp(1.1rem, 0.85rem + 1.2vi, 1.8rem);
+			--space-xl: clamp(1.5rem, 1.1rem + 1.8vi, 2.4rem);
+			--space-poster: clamp(0.95rem, 0.8rem + 1vi, 1.45rem);
+			--scroll-offset: 3rem;
+		}
+	}
+}

@@ -95,6 +95,29 @@
 		}
 	}
 
+	/* Desktop proportions (>= 1024px): keep Disket Mono & posters compact on large screens */
+	@media (min-width: 64rem) {
+		:root {
+			--container-max: 64rem;
+
+			--text-2xs: clamp(0.6875rem, 0.65rem + 0.08vi, 0.74rem);
+			--text-xs: clamp(0.75rem, 0.71rem + 0.1vi, 0.8125rem);
+			--text-sm: clamp(0.82rem, 0.78rem + 0.14vi, 0.9rem);
+			--text-base: clamp(0.9rem, 0.86rem + 0.14vi, 0.98rem);
+			--text-lg: clamp(1.08rem, 1rem + 0.25vi, 1.22rem);
+			--text-xl: clamp(1.3rem, 1.15rem + 0.5vi, 1.6rem);
+			--text-2xl: clamp(1.65rem, 1.3rem + 1.1vi, 2.25rem);
+			--text-display: clamp(1.85rem, 1.15rem + min(2.2vi, 3svh), 2.9rem);
+			--text-numeral: clamp(2.4rem, 1.7rem + min(2.4vi, 3.2svh), 3.5rem);
+
+			--space-sm: clamp(0.85rem, 0.75rem + 0.35vi, 1.1rem);
+			--space-md: clamp(1.15rem, 0.95rem + 0.65vi, 1.5rem);
+			--space-lg: clamp(1.5rem, 1.2rem + 1vi, 2.1rem);
+			--space-xl: clamp(2.1rem, 1.5rem + 2vi, 3.25rem);
+			--space-poster: clamp(1.25rem, 1rem + 0.95vi, 1.85rem);
+		}
+	}
+
 	/* Compact-height landscape screens (rotated smartphones & split panes) */
 	@media (orientation: landscape) and (max-height: 34rem) {
 		:root {

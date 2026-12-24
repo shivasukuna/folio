@@ -843,13 +843,6 @@ while (ok) ship();`;
         min-block-size: clamp(22rem, 52svh, 34rem);
     }
 
-    @media (orientation: landscape) and (max-height: 34rem) {
-        .hero-cover,
-        .contact-card {
-            min-block-size: auto;
-        }
-    }
-
     .hero-title-block {
         inline-size: 100%;
         container-type: inline-size;
@@ -1309,6 +1302,53 @@ while (ok) ship();`;
         justify-content: space-between;
         gap: var(--space-2xs) var(--space-md);
         letter-spacing: 0.09em;
+    }
+
+    /* Desktop Option A (>= 1024px): keep mobile untouched while tightening desktop scale */
+    @media (min-width: 64rem) {
+        .watermark {
+            font-size: clamp(5.5rem, 11vi, 10.5rem);
+        }
+
+        .hero-cover {
+            min-block-size: clamp(20rem, 42svh, 27rem);
+        }
+
+        .hero-headline {
+            font-size: clamp(2.25rem, 14cqi, 5.8rem);
+            font-size: clamp(2.25rem, min(17cqi, 15svh), 5.8rem);
+        }
+
+        .cover-card {
+            min-block-size: clamp(12rem, 24svh, 16rem);
+        }
+
+        .clients-box {
+            padding-block: clamp(1.75rem, 3.5svh, 2.75rem);
+        }
+
+        .client-svg {
+            inline-size: min(100%, clamp(9.5rem, 6.5rem + 5.5vi, 13rem));
+        }
+
+        .client-img {
+            block-size: clamp(2.5rem, 2rem + 1.2vi, 3.25rem);
+        }
+
+        .contact-card {
+            min-block-size: clamp(16rem, 32svh, 21rem);
+        }
+
+        .contact-headline {
+            font-size: clamp(1.75rem, 1.15rem + min(2vi, 2.6svh), 2.5rem);
+        }
+    }
+
+    @media (orientation: landscape) and (max-height: 34rem) {
+        .hero-cover,
+        .contact-card {
+            min-block-size: auto;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {

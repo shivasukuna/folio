@@ -95,10 +95,10 @@
 		}
 	}
 
-	/* Desktop proportions (>= 1024px): keep Disket Mono & posters compact on large screens */
+	/* Desktop proportions (>= 1024px): keep 720p compact while scaling smoothly for 1080p+ */
 	@media (min-width: 64rem) {
 		:root {
-			--container-max: 64rem;
+			--container-max: clamp(64rem, 46rem + 22vi, 74rem);
 
 			--text-2xs: clamp(0.6875rem, 0.65rem + 0.08vi, 0.74rem);
 			--text-xs: clamp(0.75rem, 0.71rem + 0.1vi, 0.8125rem);
